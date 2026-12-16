@@ -4,7 +4,14 @@ max_capacity = 24
 current_riders = 20
 is_open = True
 
-def calculate_utilization(riders, capacity):
+def calculate_utilization(riders: int, capacity: int) -> int:
+    '''
+    Parameters: riders (int), capacity (int)
+    Returns the current utilization of a ride by dividing current riders by current capacity. 
+    Return Type: Current Utilization (int)
+    '''
+    if type(riders) != int or type(capacity) != int:
+        return None
     return riders / capacity
 
 
@@ -239,4 +246,5 @@ def board_riders(queue, seats):
     still_waiting = queue[seats:]
     return (boarding, still_waiting)
 
-run_menu()
+if __name__ == "__main__":
+    run_menu()
